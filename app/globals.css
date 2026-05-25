@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Merova Brand Colors */
+  --color-burgundy: #7B1F35;
+  --color-burgundy-light: #A0354E;
+  --color-coral: #E8927C;
+  --color-coral-muted: #F0B5A0;
+  --color-slate-dark: #1A1825;
+  --color-slate-mid: #2E2B3D;
+  --color-slate-purple: #3D3B5C;
+  --color-offwhite: #FAF8F5;
+  --color-charcoal: #1A1A2E;
+  --color-text-muted: #6B6B8A;
+  --color-white: #FFFFFF;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-light: rgba(26, 26, 46, 0.1);
+
+  /* Design Tokens */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  --shadow-card: 0 4px 32px rgba(123, 31, 53, 0.15);
+  --shadow-glow: 0 0 60px rgba(232, 146, 124, 0.2);
+
+  --transition-base: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* shadcn compatibility */
+  --background: var(--color-slate-dark);
+  --foreground: var(--color-white);
+  --card: var(--color-slate-mid);
+  --card-foreground: var(--color-white);
+  --popover: var(--color-slate-mid);
+  --popover-foreground: var(--color-white);
+  --primary: var(--color-burgundy);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-slate-purple);
+  --secondary-foreground: var(--color-white);
+  --muted: var(--color-slate-mid);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-coral);
+  --accent-foreground: var(--color-charcoal);
+  --destructive: #dc2626;
+  --destructive-foreground: var(--color-white);
+  --border: var(--color-border);
+  --input: var(--color-slate-mid);
+  --ring: var(--color-coral);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: var(--font-syne), 'Syne', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  
+  /* Merova Colors */
+  --color-burgundy: var(--color-burgundy);
+  --color-burgundy-light: var(--color-burgundy-light);
+  --color-coral: var(--color-coral);
+  --color-coral-muted: var(--color-coral-muted);
+  --color-slate-dark: var(--color-slate-dark);
+  --color-slate-mid: var(--color-slate-mid);
+  --color-slate-purple: var(--color-slate-purple);
+  --color-offwhite: var(--color-offwhite);
+  --color-charcoal: var(--color-charcoal);
+  --color-text-muted: var(--color-text-muted);
+  
+  /* Semantic Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-[var(--color-slate-dark)] text-[var(--color-white)] antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  /* Smooth scrolling with Lenis */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+}
+
+/* Typography Classes */
+@layer utilities {
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  
+  .text-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  
+  .text-body {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  
+  /* Gradient backgrounds */
+  .bg-hero-gradient {
+    background: linear-gradient(135deg, var(--color-slate-dark) 0%, var(--color-slate-purple) 100%);
+  }
+  
+  .bg-card-hover {
+    background: linear-gradient(180deg, transparent 0%, rgba(123, 31, 53, 0.1) 100%);
+  }
+  
+  /* Glow effects */
+  .glow-burgundy {
+    box-shadow: 0 0 40px rgba(123, 31, 53, 0.3);
+  }
+  
+  .glow-coral {
+    box-shadow: 0 0 40px rgba(232, 146, 124, 0.3);
+  }
+  
+  /* Border gradients */
+  .border-gradient-burgundy {
+    border: 1px solid transparent;
+    background: linear-gradient(var(--color-slate-mid), var(--color-slate-mid)) padding-box,
+                linear-gradient(135deg, var(--color-burgundy), var(--color-coral-muted)) border-box;
+  }
+  
+  /* Selection */
+  ::selection {
+    background: var(--color-burgundy);
+    color: var(--color-white);
+  }
+}
+
+/* Hide scrollbar for Lenis */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
